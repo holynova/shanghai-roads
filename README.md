@@ -1,12 +1,14 @@
 # Shanghai’s Longest Roads
 
-[简体中文](README.zh-CN.md) · [Website source](https://github.com/holynova/shanghai-roads) · v1.0.0
+[简体中文](README.zh-CN.md) · [Website source](https://github.com/holynova/shanghai-roads) · v1.0.1
 
 How far can one road take you without leaving Shanghai? Follow ten routes on a moving map, from the city streets to the coast and Chongming Island. The countdown runs for 1 minute 49 seconds with Chinese captions and an instrumental score.
 
-[Watch the film](https://roads.xiaosang.cc/) (HTTPS verification pending)
+[Watch the film](https://roads.xiaosang.cc/)
 
 ![Film player with the Shanghai road map and chapter list](assets/screenshot.png)
+
+[![Scan to watch on your phone](assets/qr.png)](https://roads.xiaosang.cc/)
 
 ## Watch by chapter
 

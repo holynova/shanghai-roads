@@ -147,10 +147,6 @@ $('tall').onclick = () => selectFormat('tall');
 $('chapters').onclick = () => { ranked = false; renderList(); };
 $('ranking').onclick = () => { ranked = true; renderList(); };
 $('language').onclick = () => { english = !english; setLanguage(); };
-$('share').onclick = () => {
-  document.querySelector('output').textContent = '';
-  $('sharing').showModal();
-};
 $('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(domain);
@@ -166,3 +162,75 @@ $('copy').onclick = async () => {
 };
 selectFormat(mode);
 setLanguage();
+
+const sharing = $('sharing');
+const feedback = document.querySelector('output');
+let cardFile;
+async function makeCard() {
+  const cover = new Image();
+  const qr = new Image();
+  cover.src = 'images/wide.webp';
+  qr.src = 'images/qr.png';
+  await Promise.all([cover.decode(), qr.decode(), document.fonts.ready]);
+  const canvas = document.createElement('canvas');
+  canvas.width = 1280;
+  canvas.height = 1032;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#0c1825';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(cover, 0, 0, 1280, 720);
+  ctx.fillStyle = '#fff8e8';
+  ctx.font = 'bold 46px sans-serif';
+  ctx.fillText(tr('扫码看上海公路前十名', 'Watch the countdown'), 60, 808);
+  ctx.font = '32px sans-serif';
+  ctx.fillStyle = '#bbcfdf';
+  ctx.fillText(tr('1 分 49 秒　·　横竖屏可切换', '1 min 49 sec · Landscape & portrait'), 60, 874);
+  ctx.fillStyle = '#ffdc52';
+  ctx.font = 'bold 39px monospace';
+  ctx.fillText(new URL(domain).hostname, 60, 964);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(qr, 980, 744, 264, 264);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('PNG unavailable');
+  return new File([blob], 'shanghai-roads.png', {type:'image/png'});
+}
+
+let serial = 0;
+$('share').onclick = async () => {
+  const current = ++serial;
+  feedback.textContent = tr('正在生成分享图…', 'Preparing image…');
+  sharing.showModal();
+  try {
+    const file = await makeCard();
+    if (!sharing.open || current !== serial) return;
+    cardFile = file;
+    $('card').src = $('save').href = URL.createObjectURL(file);
+    $('card').hidden = $('save').hidden = false;
+    feedback.textContent = '';
+    $('native').hidden = !(navigator.share && navigator.canShare?.({files:[file]}));
+  } catch {
+    feedback.textContent = tr('图片生成失败，仍可复制链接。', 'Image unavailable. You can still copy the link.');
+  }
+};
+$('save').onclick = () => { feedback.textContent = tr('已请求保存图片', 'Download requested'); };
+$('native').onclick = async () => {
+  try {
+    await navigator.share({files:[cardFile], title:$('filmTitle').textContent, url:domain});
+  } catch (error) {
+    feedback.textContent = error.name === 'AbortError' ? tr('已取消', 'Cancelled') : tr('请保存图片或复制链接', 'Save the image or copy the link');
+  }
+};
+sharing.addEventListener('click', event => {
+  if (event.target !== sharing) return;
+  const rect = sharing.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) sharing.close();
+});
+sharing.addEventListener('close', () => {
+  serial++;
+  if (cardFile) URL.revokeObjectURL($('card').src);
+  $('card').removeAttribute('src');
+  $('save').removeAttribute('href');
+  $('card').hidden = $('save').hidden = $('native').hidden = true;
+  cardFile = undefined;
+});

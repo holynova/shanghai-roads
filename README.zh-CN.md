@@ -1,12 +1,14 @@
 # 上海公路长度榜
 
-[English](README.md) · [站点仓库](https://github.com/holynova/shanghai-roads) · v1.0.0
+[English](README.md) · [站点仓库](https://github.com/holynova/shanghai-roads) · v1.0.1
 
 不出上海，沿一条公路能走多远？这部 1 分 49 秒的地图短片从市区出发，沿着十条路走到海湾和崇明岛，从第十名倒数到第一名。全片只有地图、中文字幕和器乐配乐。
 
-[观看短片](https://roads.xiaosang.cc/)（待验证 HTTPS）
+[观看短片](https://roads.xiaosang.cc/)
 
 ![上海公路地图、播放器和章节目录](assets/screenshot.png)
+
+[![扫码在手机上观看](assets/qr.png)](https://roads.xiaosang.cc/)
 
 ## 按章节观看
 

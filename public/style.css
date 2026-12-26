@@ -133,3 +133,7 @@ dialog div { gap:10px;font-size:14px }
 @media (prefers-reduced-motion: reduce) {
   * { transition:none!important }
 }
+.share-actions { margin-bottom:12px;justify-content:flex-start;gap:20px }
+.share-actions>* { border:1px solid #43505d;border-radius:7px;padding:9px 12px }
+dialog output { display:block;margin-top:8px }
+@media (max-width:365px) { dialog { padding:14px } dialog div { font-size:13px } #copy { padding:9px 10px } }
