@@ -1,6 +1,6 @@
 # Mapping Shanghai
 
-[简体中文](README.zh-CN.md) · [Website source](https://github.com/holynova/shanghai-roads) · v1.0.2
+[简体中文](README.zh-CN.md) · [Website source](https://github.com/holynova/shanghai-roads) · v1.0.3
 
 Two short films explore Shanghai through its streets, rivers and historic maps. Each runs for 1 minute 49 seconds, with Chinese captions and an instrumental score.
 
@@ -13,6 +13,10 @@ Two short films explore Shanghai through its streets, rivers and historic maps. 
 ## Episode 2 · Shanghai’s Old Town and the Concessions
 
 Choose episode 02 above the player. Follow two bridges north from the old city gate on an 1882 map, then look for the crossings on Henan South Road today. The shaded areas show the local positions of the concessions. The 240-metre estimate measures the modern junctions.
+
+[Watch episode 2](https://roads.xiaosang.cc/old-town/) · [Landscape](https://roads.xiaosang.cc/old-town/?view=wide) · [Portrait](https://roads.xiaosang.cc/old-town/?view=tall)
+
+[![Scan to watch episode 2](public/images/old-town-qr.png)](https://roads.xiaosang.cc/old-town/)
 
 ![Old Town player and chapter index](assets/old-town.png)
 

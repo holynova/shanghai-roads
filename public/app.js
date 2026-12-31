@@ -193,7 +193,7 @@ async function makeCard() {
   const cover = new Image();
   const qr = new Image();
   cover.src = '/images/' + prefix + 'wide.webp';
-  qr.src = '/images/qr.png';
+  qr.src = '/images/' + prefix + 'qr.png';
   await Promise.all([cover.decode(), qr.decode(), document.fonts.ready]);
   const canvas = document.createElement('canvas');
   canvas.width = 1280;
@@ -204,7 +204,7 @@ async function makeCard() {
   ctx.drawImage(cover, 0, 0, 1280, 720);
   ctx.fillStyle = '#fff8e8';
   ctx.font = 'bold 46px sans-serif';
-  ctx.fillText(oldTown ? tr('扫码进入系列主页，选第 2 集', 'Scan and select episode 2') : tr('扫码看上海公路前十名', 'Watch the countdown'), 60, 808);
+  ctx.fillText(oldTown ? tr('扫码看老城厢与租界', 'Watch the Old Town film') : tr('扫码看上海公路前十名', 'Watch the countdown'), 60, 808);
   ctx.font = '32px sans-serif';
   ctx.fillStyle = '#bbcfdf';
   ctx.fillText(tr('1 分 49 秒　·　横竖屏可切换', '1 min 49 sec · Landscape & portrait'), 60, 874);

@@ -1,6 +1,6 @@
 # 地图里的上海
 
-[English](README.md) · [站点仓库](https://github.com/holynova/shanghai-roads) · v1.0.2
+[English](README.md) · [站点仓库](https://github.com/holynova/shanghai-roads) · v1.0.3
 
 两支地图短片，一支沿着上海公路倒数前十，一支跟着老地图寻找消失的河道。每集 1 分 49 秒，只有地图、中文字幕和器乐配乐。
 
@@ -13,6 +13,10 @@
 ## 第二集 · 上海老城厢与租界
 
 在播放器上方选择第 02 集。沿着一张 1882 年的老地图，从老北门向北过两座桥，穿过法租界，抵达公共租界。今天在河南南路上还能找到对应的两个路口。片中的色带只示意当时两处租界的相对位置，约 240 米为今天两处路口之间的直线距离。
+
+[观看第二集](https://roads.xiaosang.cc/old-town/) · [电脑横版](https://roads.xiaosang.cc/old-town/?view=wide) · [手机竖版](https://roads.xiaosang.cc/old-town/?view=tall)
+
+[![扫码看第二集](public/images/old-town-qr.png)](https://roads.xiaosang.cc/old-town/)
 
 ![老城厢与租界的播放器和章节目录](assets/old-town.png)
 
