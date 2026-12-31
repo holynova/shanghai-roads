@@ -1,8 +1,8 @@
-# Shanghai’s Longest Roads
+# Mapping Shanghai
 
-[简体中文](README.zh-CN.md) · [Website source](https://github.com/holynova/shanghai-roads) · v1.0.1
+[简体中文](README.zh-CN.md) · [Website source](https://github.com/holynova/shanghai-roads) · v1.0.2
 
-How far can one road take you without leaving Shanghai? Follow ten routes on a moving map, from the city streets to the coast and Chongming Island. The countdown runs for 1 minute 49 seconds with Chinese captions and an instrumental score.
+Two short films explore Shanghai through its streets, rivers and historic maps. Each runs for 1 minute 49 seconds, with Chinese captions and an instrumental score.
 
 [Watch the film](https://roads.xiaosang.cc/)
 
@@ -10,7 +10,15 @@ How far can one road take you without leaving Shanghai? Follow ten routes on a m
 
 [![Scan to watch on your phone](assets/qr.png)](https://roads.xiaosang.cc/)
 
-## Watch by chapter
+## Episode 2 · Shanghai’s Old Town and the Concessions
+
+Choose episode 02 above the player. Follow two bridges north from the old city gate on an 1882 map, then look for the crossings on Henan South Road today. The shaded areas show the local positions of the concessions. The 240-metre estimate measures the modern junctions.
+
+![Old Town player and chapter index](assets/old-town.png)
+
+[Map sources and measurement notes](public/data/old-town.md) · [Chinese subtitles](public/data/old-town.srt)
+
+## Episode 1 · Shanghai’s Longest Roads
 
 The player selects [landscape](https://roads.xiaosang.cc/?view=wide) or [portrait](https://roads.xiaosang.cc/?view=tall) on first load. Switch as you watch to keep your place. Both edits have their own 1080p framing, labels and caption layout. Use Chapters to jump to a road, or Top 10 to see all the distances.
 

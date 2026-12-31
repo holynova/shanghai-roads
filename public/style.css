@@ -137,3 +137,17 @@ dialog div { gap:10px;font-size:14px }
 .share-actions>* { border:1px solid #43505d;border-radius:7px;padding:9px 12px }
 dialog output { display:block;margin-top:8px }
 @media (max-width:365px) { dialog { padding:14px } dialog div { font-size:13px } #copy { padding:9px 10px } }
+
+.episodes { display:flex;align-items:center;gap:clamp(16px,3vw,38px);padding-top:22px;font-size:16px;font-weight:550;color:#afbfce }
+.episodes a { padding:8px 0 9px;border-bottom:2px solid transparent }
+.episodes [aria-current] { color:var(--gold);border-color:currentColor }
+.episodes + .cinema { margin-top:22px }
+.chapter-title { font-weight:600;font-size:17px;padding:7px 0 15px;border-bottom:1px solid var(--edge);margin-bottom:10px }
+dialog div a { overflow-wrap:anywhere }
+#copy { flex:none }
+@media (max-width:930px),(orientation:portrait) {
+  .episodes { padding-top:6px;justify-content:center;font-size:14px }
+  .episodes + .cinema { margin-top:12px }
+  .stage.tall .frame { width:min(100%,max(218px,calc((100svh - 212px)*.5625))) }
+}
+@media (max-width:365px) { .episodes { font-size:13px;gap:12px } }

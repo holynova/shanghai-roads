@@ -1,7 +1,22 @@
 const $ = id => document.getElementById(id);
 const film = $('film');
 const domain = document.querySelector('link[rel="canonical"]').href;
-const chapters = [
+const oldTown = document.body.dataset.episode === 'old-town';
+const prefix = oldTown ? 'old-town-' : '';
+const chapters = oldTown ? [
+  [0, '一座城门，两条河', 'One gate, two rivers'],
+  [4.63, '人民路与中华路', 'The ring of roads'],
+  [13.86, '筑墙护城', 'Walls and moat'],
+  [23.1, '寻找老北门', 'Old North Gate'],
+  [32.33, '洋泾浜', 'Yangjing Creek'],
+  [36.96, '英租界', 'British Settlement'],
+  [41.56, '法租界', 'French Concession'],
+  [50.8, '英美租界合并', 'The merger'],
+  [60, '1882 年的地图', 'The 1882 map'],
+  [69.25, '走过两座桥', 'Two bridges'],
+  [78.49, '今天的两个路口', 'Two junctions today'],
+  [87.72, '拆城填浜与租界终结', 'A changing city']
+] : [
   [0, '从市区出发', 'From the city'],
   [13.834, '沪太路', 'Hutai Rd', 32.8],
   [24.234, '浦星公路', 'Puxing Hwy', 34.8],
@@ -41,18 +56,26 @@ function setLanguage() {
   $('close').setAttribute('aria-label', tr('关闭','Close'));
   film.setAttribute('aria-label', $('filmTitle').textContent);
   document.title = $('filmTitle').textContent + ' · ' + document.querySelector('.brand').textContent;
+  for (const link of document.querySelectorAll('.episodes a')) {
+    const target = new URL(link.href);
+    if (english) target.searchParams.set('lang', 'en');
+    else target.searchParams.delete('lang');
+    link.href = target;
+  }
   renderList();
 }
 
 function label(index) {
-  if (index === 10 && !ranked && !revealed) return tr('揭晓第一名', 'The winner');
+  if (!oldTown && index === 10 && !ranked && !revealed) return tr('揭晓第一名', 'The winner');
   return chapters[index][english ? 2 : 1];
 }
 
 function renderList() {
-  $('chart').hidden = !ranked;
-  $('chapters').setAttribute('aria-pressed', !ranked);
-  $('ranking').setAttribute('aria-pressed', ranked);
+  if (!oldTown) {
+    $('chart').hidden = !ranked;
+    $('chapters').setAttribute('aria-pressed', !ranked);
+    $('ranking').setAttribute('aria-pressed', ranked);
+  }
   const indices = chapters.map((_, i) => i);
   const order = ranked ? indices.slice(1,-1).reverse() : indices;
   $('list').replaceChildren(...order.map(index => {
@@ -62,13 +85,13 @@ function renderList() {
     const number = document.createElement('b');
     const name = document.createElement('span');
     const value = document.createElement(ranked ? 'em' : 'time');
-    number.textContent = km ? pad(11-index) : index === 0 ? '▷' : '≡';
+    number.textContent = oldTown ? pad(index+1) : km ? pad(11-index) : index === 0 ? '▷' : '≡';
     name.textContent = label(index);
     value.textContent = ranked ? km.toFixed(1) + ' km' : stamp(time);
     button.append(number, name, value);
     button.dataset.index = index;
     button.setAttribute('aria-current', active === index);
-    if (index === 10) button.className = 'winner';
+    if (!oldTown && index === 10) button.className = 'winner';
     button.onclick = () => {
       start(time);
       if ($('frame').getBoundingClientRect().top < 0) $('frame').scrollIntoView({block:'start'});
@@ -86,7 +109,7 @@ function mark(at) {
   for (const button of $('list').querySelectorAll('button')) {
     const index = Number(button.dataset.index);
     button.setAttribute('aria-current', index === active);
-    if (index === 10) button.querySelector('span').textContent = label(index);
+    if (!oldTown && index === 10) button.querySelector('span').textContent = label(index);
   }
 }
 
@@ -113,10 +136,10 @@ function selectFormat(next) {
   mode = next;
   document.querySelector('.stage').classList.toggle('tall', mode === 'tall');
   for (const key of ['wide', 'tall']) $(key).setAttribute('aria-pressed', key === mode);
-  film.poster = 'images/' + mode + '.webp';
-  $('cover').href = 'images/' + mode + '.png';
-  $('chart').href = 'images/ranking-' + mode + '.png';
-  $('download').href = 'videos/' + mode + '.mp4';
+  film.poster = '/images/' + prefix + mode + '.webp';
+  $('cover').href = '/images/' + prefix + mode + '.png';
+  if (!oldTown) $('chart').href = 'images/ranking-' + mode + '.png';
+  $('download').href = '/videos/' + prefix + mode + '.mp4';
   if (film.src === $('download').href) return;
   sourceId++;
   $('error').hidden = true;
@@ -144,8 +167,8 @@ film.addEventListener('loadedmetadata', () => {
 $('play').onclick = () => start(0);
 $('wide').onclick = () => selectFormat('wide');
 $('tall').onclick = () => selectFormat('tall');
-$('chapters').onclick = () => { ranked = false; renderList(); };
-$('ranking').onclick = () => { ranked = true; renderList(); };
+if (!oldTown) $('chapters').onclick = () => { ranked = false; renderList(); };
+if (!oldTown) $('ranking').onclick = () => { ranked = true; renderList(); };
 $('language').onclick = () => { english = !english; setLanguage(); };
 $('copy').onclick = async () => {
   try {
@@ -169,8 +192,8 @@ let cardFile;
 async function makeCard() {
   const cover = new Image();
   const qr = new Image();
-  cover.src = 'images/wide.webp';
-  qr.src = 'images/qr.png';
+  cover.src = '/images/' + prefix + 'wide.webp';
+  qr.src = '/images/qr.png';
   await Promise.all([cover.decode(), qr.decode(), document.fonts.ready]);
   const canvas = document.createElement('canvas');
   canvas.width = 1280;
@@ -181,18 +204,18 @@ async function makeCard() {
   ctx.drawImage(cover, 0, 0, 1280, 720);
   ctx.fillStyle = '#fff8e8';
   ctx.font = 'bold 46px sans-serif';
-  ctx.fillText(tr('扫码看上海公路前十名', 'Watch the countdown'), 60, 808);
+  ctx.fillText(oldTown ? tr('扫码进入系列主页，选第 2 集', 'Scan and select episode 2') : tr('扫码看上海公路前十名', 'Watch the countdown'), 60, 808);
   ctx.font = '32px sans-serif';
   ctx.fillStyle = '#bbcfdf';
   ctx.fillText(tr('1 分 49 秒　·　横竖屏可切换', '1 min 49 sec · Landscape & portrait'), 60, 874);
   ctx.fillStyle = '#ffdc52';
   ctx.font = 'bold 39px monospace';
-  ctx.fillText(new URL(domain).hostname, 60, 964);
+  ctx.fillText(new URL(domain).hostname + (oldTown ? '/old-town/' : ''), 60, 964);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(qr, 980, 744, 264, 264);
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('PNG unavailable');
-  return new File([blob], 'shanghai-roads.png', {type:'image/png'});
+  return new File([blob], $('save').download, {type:'image/png'});
 }
 
 let serial = 0;

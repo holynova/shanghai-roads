@@ -9,13 +9,13 @@ const root = fileURLToPath(new URL('../public', import.meta.url));
 const types = {
   '.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
   '.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.mp4':'video/mp4',
-  '.geojson':'application/geo+json','.csv':'text/csv','.srt':'text/plain; charset=utf-8',
+  '.json':'application/json','.geojson':'application/geo+json','.csv':'text/csv','.srt':'text/plain; charset=utf-8',
   '.md':'text/markdown; charset=utf-8','.txt':'text/plain'
 };
 const ASSETS = {
   async fetch(request) {
     const url = new URL(request.url);
-    const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    const name = url.pathname.slice(1) + (url.pathname.endsWith('/') ? 'index.html' : '');
     const path = resolve(root, decodeURIComponent(name));
     const type = types[extname(path)];
     if (!path.startsWith(root + sep) || !type) return new Response(null, {status:404});
